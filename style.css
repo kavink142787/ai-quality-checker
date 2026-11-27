@@ -1,0 +1,638 @@
+
+/* ===================================
+   GLOBAL STYLING
+=================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+
+    background: linear-gradient(
+        135deg,
+        #eaf0ff,
+        #f5eaff
+    );
+
+    color: #26324b;
+
+    padding: 30px 20px;
+}
+
+
+/* ===================================
+   MAIN CONTAINER
+=================================== */
+
+.main-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+
+/* ===================================
+   HEADER
+=================================== */
+
+.header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.logo {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.header h1 {
+    font-size: 32px;
+    color: #5747cf;
+    margin-bottom: 10px;
+}
+
+.header p {
+    font-size: 15px;
+    color: #737f96;
+    line-height: 1.6;
+}
+
+
+/* ===================================
+   TWO COLUMN LAYOUT
+=================================== */
+
+.main-content {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    gap: 25px;
+
+    align-items: start;
+}
+
+
+/* ===================================
+   INPUT AND RESULT CARDS
+=================================== */
+
+.input-card,
+.result-card {
+    background: #ffffff;
+
+    padding: 28px;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 10px 30px rgba(45, 55, 100, 0.09);
+
+    min-width: 0;
+}
+
+.input-card h2,
+.result-card h2 {
+    font-size: 21px;
+    color: #37415c;
+    margin-bottom: 12px;
+}
+
+.description {
+    color: #8992a5;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+
+/* ===================================
+   FORM ELEMENTS
+=================================== */
+
+label {
+    display: block;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    margin: 17px 0 9px;
+
+    color: #46516a;
+}
+
+input,
+textarea {
+    width: 100%;
+
+    padding: 14px;
+
+    border: 2px solid #e4e7f0;
+
+    border-radius: 11px;
+
+    outline: none;
+
+    font-size: 14px;
+
+    background: #fafbff;
+
+    color: #303b55;
+
+    transition: 0.3s;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #7164e8;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 0 0 4px rgba(113, 100, 232, 0.10);
+}
+
+textarea {
+    height: 220px;
+
+    resize: vertical;
+
+    line-height: 1.7;
+}
+
+textarea::placeholder,
+input::placeholder {
+    color: #a0a8b8;
+}
+
+
+/* ===================================
+   BUTTONS
+=================================== */
+
+.button-group {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+    margin-top: 20px;
+}
+
+button {
+    border: none;
+
+    padding: 13px 18px;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:focus-visible {
+    outline: 3px solid #9b91ff;
+    outline-offset: 3px;
+}
+
+.check-btn {
+    background: #6355d9;
+    color: white;
+}
+
+.check-btn:hover {
+    background: #493ac0;
+}
+
+.sample-btn {
+    background: #eae7ff;
+    color: #5546c5;
+}
+
+.sample-btn:hover {
+    background: #dcd7ff;
+}
+
+.clear-btn {
+    background: #ffeaea;
+    color: #d43e3e;
+}
+
+.clear-btn:hover {
+    background: #ffdada;
+}
+
+
+/* ===================================
+   ERROR MESSAGE
+=================================== */
+
+.error-message {
+    display: none;
+
+    margin-top: 13px;
+
+    padding: 12px;
+
+    background: #fff0f0;
+
+    color: #d32f2f;
+
+    border-left: 4px solid #dc3939;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+}
+
+
+/* ===================================
+   EVALUATION CRITERIA
+=================================== */
+
+.info-box {
+    margin-top: 25px;
+
+    padding: 18px;
+
+    background: #f1f3ff;
+
+    border-radius: 12px;
+}
+
+.info-box h3 {
+    color: #5546c5;
+
+    font-size: 16px;
+
+    margin-bottom: 12px;
+}
+
+.info-box ul {
+    padding-left: 20px;
+
+    line-height: 2;
+
+    font-size: 14px;
+
+    color: #606b84;
+}
+
+.info-box p {
+    margin-top: 10px;
+
+    font-weight: bold;
+
+    color: #5546c5;
+}
+
+
+/* ===================================
+   EMPTY STATE
+=================================== */
+
+.empty-state {
+    text-align: center;
+
+    padding: 55px 20px;
+
+    background: #f7f8ff;
+
+    border: 2px dashed #dfe2f0;
+
+    border-radius: 14px;
+}
+
+.empty-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.empty-state h3 {
+    color: #5b4dca;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    font-size: 14px;
+    color: #8992a5;
+    line-height: 1.7;
+}
+
+
+/* ===================================
+   COMPONENT ANALYSIS
+=================================== */
+
+.component-heading {
+    margin-bottom: 15px;
+
+    font-size: 17px;
+
+    color: #37415c;
+}
+
+.component-list {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.component-item {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 16px;
+
+    border-radius: 11px;
+
+    font-size: 14px;
+
+    border: 1px solid transparent;
+}
+
+.detected {
+    background: #ecfff3;
+
+    border-color: #c7f0d6;
+
+    color: #167b43;
+}
+
+.missing {
+    background: #fff0f0;
+
+    border-color: #ffd3d3;
+
+    color: #cb3535;
+}
+
+.component-name {
+    font-weight: 700;
+}
+
+.component-status {
+    font-weight: 700;
+
+    font-size: 13px;
+
+    text-align: right;
+}
+
+
+/* ===================================
+   SCORE CARD
+=================================== */
+
+.score-card {
+    margin-top: 25px;
+
+    padding: 25px 18px;
+
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        #f0efff,
+        #eaf5ff
+    );
+
+    border-radius: 15px;
+}
+
+.score-card h3 {
+    font-size: 18px;
+    color: #444d68;
+}
+
+.score {
+    font-size: 45px;
+
+    font-weight: 800;
+
+    color: #594bd1;
+
+    margin: 15px 0;
+}
+
+.rating {
+    display: inline-block;
+
+    padding: 9px 22px;
+
+    background: white;
+
+    border-radius: 25px;
+
+    color: #594bd1;
+
+    font-weight: 700;
+
+    font-size: 14px;
+
+    margin-bottom: 13px;
+}
+
+#scorePercentage {
+    color: #65718a;
+
+    font-size: 14px;
+}
+
+
+/* ===================================
+   PROGRESS BAR
+=================================== */
+
+.progress-background {
+    width: 100%;
+
+    height: 17px;
+
+    background: #dfe3ef;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    margin-top: 17px;
+}
+
+.progress-bar {
+    width: 0%;
+
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #6355d9,
+        #20c997
+    );
+
+    border-radius: 20px;
+
+    transition: width 1.3s ease;
+}
+
+.progress-text {
+    margin-top: 12px;
+
+    font-size: 13px;
+
+    color: #66718a;
+}
+
+
+/* ===================================
+   IMPROVEMENT SUGGESTIONS
+=================================== */
+
+.suggestion-card {
+    margin-top: 22px;
+
+    padding: 20px;
+
+    background: #fff9ec;
+
+    border: 1px solid #f6e5bd;
+
+    border-radius: 13px;
+}
+
+.suggestion-card h3 {
+    font-size: 17px;
+
+    color: #a66b12;
+
+    margin-bottom: 13px;
+}
+
+.suggestion-card ul {
+    padding-left: 21px;
+
+    color: #70634c;
+
+    font-size: 14px;
+
+    line-height: 2;
+}
+
+.overall-feedback {
+    margin-top: 15px;
+
+    color: #5143c3;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    line-height: 1.6;
+}
+
+
+/* ===================================
+   FOOTER
+=================================== */
+
+.footer {
+    text-align: center;
+
+    margin-top: 35px;
+
+    padding: 15px;
+
+    color: #8992a5;
+
+    font-size: 13px;
+}
+
+
+/* ===================================
+   TABLET RESPONSIVE
+=================================== */
+
+@media (max-width: 850px) {
+
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+
+    .input-card,
+    .result-card {
+        width: 100%;
+    }
+
+}
+
+
+/* ===================================
+   MOBILE RESPONSIVE
+=================================== */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 15px 10px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .header p {
+        font-size: 13px;
+    }
+
+    .input-card,
+    .result-card {
+        padding: 20px;
+    }
+
+    .score {
+        font-size: 37px;
+    }
+
+    .component-item {
+        padding: 13px 10px;
+        font-size: 12px;
+    }
+
+    .component-status {
+        font-size: 11px;
+    }
+
+}
